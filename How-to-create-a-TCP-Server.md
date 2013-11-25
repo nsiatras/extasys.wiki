@@ -1,7 +1,3 @@
-# How to create a TCP Server
-
-***
-
 To create a fair and secure TCP Server using Extasys you should follow the steps below.
 
 **## Step 1 - Include Extasys like a library in our code**
