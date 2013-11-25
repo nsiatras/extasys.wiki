@@ -1,4 +1,4 @@
-`TEST`
+`
 public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
 {
 
@@ -40,4 +40,4 @@ public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
         // Client disconnected.
         System.out.println(client.getIPAddress() + " disconnected.");
     }
-}
+}`
