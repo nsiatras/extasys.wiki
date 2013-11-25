@@ -21,7 +21,8 @@ As you see in the example the constructor adds to our Server a listener with mes
 This would say that all messages will be sent by clients, that connects to this server, should be finished with char 2 in order to collect correctly.
 Example: HELLO (char2) My Name Is Nikos (char2).
 
-`public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
+`
+public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
 {
 
     public TCPServer(String name, String description, InetAddress listenerIP, int port, int maxConnections, int connectionsTimeOut, int corePoolSize, int maximumPoolSize)
@@ -36,7 +37,8 @@ Example: HELLO (char2) My Name Is Nikos (char2).
         {
         }
     }
-}`
+}
+`
 
 
 Step 4 - Override methods of ExtasysTCPServer
