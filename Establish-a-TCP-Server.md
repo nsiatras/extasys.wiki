@@ -2,6 +2,7 @@ The following class represents a TCP server
 
 `public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer`
 `{`
+
     `public TCPServer(String name, String description, InetAddress listenerIP, int port, int maxConnections, int connectionsTimeOut, int corePoolSize, int maximumPoolSize)`
     `{`
         `super(name, description, corePoolSize, maximumPoolSize);`
