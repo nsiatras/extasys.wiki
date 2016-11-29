@@ -1,0 +1,29 @@
+The following class is a ready to to run UDP Server. For better understanding take a look at [Extasys Examples](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples)
+
+```
+public class UDPServer extends Extasys.Network.UDP.Server.ExtasysUDPServer
+{
+
+    public UDPServer(String name, String description, InetAddress listenerIP, int port, int connectionsTimeOut, int corePoolSize, int maximumPoolSize)
+    {
+        super(name, description, corePoolSize, maximumPoolSize);
+
+        this.AddListener("My UDP Listener", listenerIP, port, 10240, connectionsTimeOut);
+    }
+
+    @Override
+    public void OnDataReceive(UDPListener listener, DatagramPacket packet)
+    {
+        System.out.println("Data received from " + packet.getAddress().toString());
+
+        try
+        {
+            // Send data back to the sender.
+            listener.SendData(new DatagramPacket(packet.getData(), 0, packet.getLength(), packet.getAddress(), packet.getPort()));
+        }
+        catch (Exception ex)
+        {
+        }
+    }
+}
+```
