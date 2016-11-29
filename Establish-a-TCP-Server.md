@@ -1,6 +1,6 @@
 The following class represents a TCP server
 
-`public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
+    public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
 {
 
     public TCPServer(String name, String description, InetAddress listenerIP, int port, int maxConnections, int connectionsTimeOut, int corePoolSize, int maximumPoolSize)
@@ -42,4 +42,4 @@ The following class represents a TCP server
         System.out.println(client.getIPAddress() + " disconnected.");
     }
 }
-`
+    
