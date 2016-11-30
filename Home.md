@@ -14,3 +14,7 @@ Extasys is an open source, high performance, **asynchronous TCP/UDP socket libra
 * [Establish a TCP Client](https://github.com/nsiatras/extasys/wiki/Establish-a-TCP-Client)
 * [Establish a UDP Server](https://github.com/nsiatras/extasys/wiki/Establish-a-UDP-Server)
 * [Establish a UDP Client](https://github.com/nsiatras/extasys/wiki/Establish-a-UDP-Client)
+
+### How to build
+
+Extasys for Java is developed using the NetBeans IDE so in case you want to build it just clone the Github repository and open the project using the Netbeans IDE. The same applies for the .NET (C#) version which is build using the Microsoft Visual Studio Express.
