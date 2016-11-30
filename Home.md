@@ -4,8 +4,6 @@ Extasys is an open source, high performance, **asynchronous TCP/UDP socket libra
 
 On the following Wiki pages you can find more information on how to use Extasys in your projects. If you need more help or you want to report something then create a "New Issue".
 
-***
-
 ## How to Use
 
 ### Import Extasys in your Project
