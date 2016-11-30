@@ -7,6 +7,8 @@ Extasys is an open source, high performance, **asynchronous TCP/UDP socket libra
 
 ### How to Use
 
+To use Extasys you have to [download the latest release](https://github.com/nsiatras/extasys/releases) and import it in your project.
+
 **Fully functional examples on how to use Extasys can be found** [inside the repository](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples). In case you want to take a quick look on how to use Extasys then take a look at the following quick examples.
 
 #### Quick Examples:
