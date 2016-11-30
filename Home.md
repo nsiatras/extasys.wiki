@@ -1,6 +1,13 @@
 Extasys
 =======
-Asynchronous TCP/UDP socket library
+
+### About Extasys
+
+Extasys is an open source, high performance, **asynchronous TCP/UDP socket library** originally developed with Java. Its **multi-threaded and lightweight** nature makes it ideal for super fast data transfer even on systems with ARM architecture like smartphones and single-board computers (Raspberry Pi, Orange Pi etc.).
+
+### How to Use
+
+**Fully functional examples on how to use Extasys can be found** [inside the repository](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples). In case you want to take a quick look on how to use Extasys then take a look at the following quick examples.
 
 #### Quick Examples:
 * [Establish a TCP Server](https://github.com/nsiatras/extasys/wiki/Establish-a-TCP-Server)
