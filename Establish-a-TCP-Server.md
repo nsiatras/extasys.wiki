@@ -2,15 +2,16 @@ The following class is a ready to to run TCP Server. For better understanding ta
 [Extasys Examples](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples)
 
 ```
-public class TCPClient extends Extasys.Network.TCP.Server.ExtasysTCPClient
+public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
 {
 
-    public TCPClient(String name, String description, InetAddress remoteHostIP, int remoteHostPort, int corePoolSize, int maximumPoolSize)
+    public TCPServer(String name, String description, InetAddress listenerIP, int port, int maxConnections, int connectionsTimeOut, int corePoolSize, int maximumPoolSize)
     {
         super(name, description, corePoolSize, maximumPoolSize);
         try
         {
-            super.AddConnector(name, remoteHostIP, remoteHostPort, 10240, ((char) 2));
+            // Add listener with message collector.
+            this.AddListener("My listener", listenerIP, 5000, maxConnections, 65535, connectionsTimeOut, 100, ((char) 2));
         }
         catch (Exception ex)
         {
@@ -18,21 +19,29 @@ public class TCPClient extends Extasys.Network.TCP.Server.ExtasysTCPClient
     }
 
     @Override
-    public void OnDataReceive(TCPConnector connector, DataFrame data)
+    public void OnDataReceive(TCPClientConnection sender, DataFrame data)
     {
-        System.out.println("Data received: " + new String(data.getBytes()));
+        byte[] reply = new byte[data.getLength() + 1];
+        System.arraycopy(data.getBytes(), 0, reply, 0, data.getLength());
+        reply[data.getLength()] = ((char) 2);
+
+        this.ReplyToAll(reply, 0, reply.length);
     }
 
     @Override
-    public void OnConnect(TCPConnector connector)
+    public void OnClientConnect(TCPClientConnection client)
     {
-        System.out.println("Connected to server");
+        // New client connected.
+        client.setName(client.getIPAddress()); // Set a name for this client if you want to.
+        System.out.println(client.getIPAddress() + " connected.");
+        System.out.println("Total clients connected: " + super.getCurrentConnectionsNumber());
     }
 
     @Override
-    public void OnDisconnect(TCPConnector connector)
+    public void OnClientDisconnect(TCPClientConnection client)
     {
-        System.out.println("Disconnected from server");
+        // Client disconnected.
+        System.out.println(client.getIPAddress() + " disconnected.");
     }
 }
 ```
