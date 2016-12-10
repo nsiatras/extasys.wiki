@@ -15,28 +15,6 @@ public class TCPClient extends Extasys.Network.TCP.Server.ExtasysTCPClient
         {
         }
     }
-}
-
-
-Step 4 - Override methods of ExtasysTCPClient
-
-To make the Server work properly we must ovveride a few methods of ExtasysTCPClient. 
-The methods you need to @Override are OnDataReceive, OnConnect and OnDisconnect and as described below.
-
-public class TCPClient extends Extasys.Network.TCP.Server.ExtasysTCPClient
-{
-
-    public TCPClient(String name, String description, InetAddress remoteHostIP, int remoteHostPort, int corePoolSize, int maximumPoolSize)
-    {
-        super(name, description, corePoolSize, maximumPoolSize);
-        try
-        {
-            super.AddConnector(name, remoteHostIP, remoteHostPort, 10240, ((char) 2));
-        }
-        catch (Exception ex)
-        {
-        }
-    }
 
     @Override
     public void OnDataReceive(TCPConnector connector, DataFrame data)
