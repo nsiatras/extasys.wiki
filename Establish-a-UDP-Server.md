@@ -7,8 +7,7 @@ public class UDPServer extends Extasys.Network.UDP.Server.ExtasysUDPServer
     public UDPServer(String name, String description, InetAddress listenerIP, int port, int connectionsTimeOut, int corePoolSize, int maximumPoolSize)
     {
         super(name, description, corePoolSize, maximumPoolSize);
-
-        this.AddListener("My UDP Listener", listenerIP, port, 10240, connectionsTimeOut);
+        this.AddListener("My UDP Listener", listenerIP, port, 10240, connectionsTimeOut, Charset.forName("UTF-8"));
     }
 
     @Override
