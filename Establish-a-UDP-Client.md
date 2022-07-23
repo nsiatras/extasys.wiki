@@ -5,24 +5,20 @@ public class UDPClient extends Extasys.Network.UDP.Client.ExtasysUDPClient
 {
 
     private AutoSendMessages fAutoSendMessagesThread;
-    public InetAddress fRemoteHostIP;
-    public int fRemoteHostPort;
 
     public UDPClient(String name, String description, int readTimeOut, int corePoolSize, int maximumPoolSize, InetAddress remoteHostIP, int remoteHostPort)
     {
         super(name, description, corePoolSize, maximumPoolSize);
-        fRemoteHostIP = remoteHostIP;
-        fRemoteHostPort = remoteHostPort;
 
         // Add a UDP connector to this UDP client.
         // You can add more than one connectors if you need to.
-        super.AddConnector("My connector", 10240, 10000);
+        super.AddConnector("My connector", 10240, 10000, remoteHostIP, remoteHostPort, Charset.forName("UTF-8"));
     }
 
     @Override
     public void OnDataReceive(UDPConnector connector, DatagramPacket packet)
     {
-        System.out.println("Data received: " + new String(packet.getData()));
+        //System.out.println("Data received: " + new String(packet.getData()));
     }
 
     public void StartSendingMessages()
@@ -45,7 +41,7 @@ public class UDPClient extends Extasys.Network.UDP.Client.ExtasysUDPClient
 class AutoSendMessages extends Thread
 {
 
-    private UDPClient fMyClient;
+    private final UDPClient fMyClient;
     private boolean fActive = true;
 
     public AutoSendMessages(UDPClient client)
@@ -62,10 +58,8 @@ class AutoSendMessages extends Thread
             try
             {
                 messageCount++;
-
                 String msgToSend = String.valueOf(messageCount);
-
-                fMyClient.SendData(new DatagramPacket(msgToSend.getBytes(), 0, msgToSend.getBytes().length, fMyClient.fRemoteHostIP, fMyClient.fRemoteHostPort));
+                fMyClient.SendData(msgToSend.getBytes(), 0, msgToSend.getBytes().length);
                 Thread.sleep(300);
             }
             catch (Exception ex)
