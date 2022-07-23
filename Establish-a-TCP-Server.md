@@ -5,13 +5,18 @@ The following class is a ready to to run TCP Server. For better understanding ta
 public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
 {
 
+    private TCPListener fMyTCPListener;
+    private final String fMessageSplitter = "#SPLITTER#";
+    private final Charset fCharset = Charset.forName("UTF-8"); // This is the default character set to be used for all TCPListeners
+
     public TCPServer(String name, String description, InetAddress listenerIP, int port, int maxConnections, int connectionsTimeOut, int corePoolSize, int maximumPoolSize)
     {
         super(name, description, corePoolSize, maximumPoolSize);
+
         try
         {
-            // Add listener with message collector.
-            this.AddListener("My listener", listenerIP, 5000, maxConnections, 65535, connectionsTimeOut, 100, ((char) 2));
+            // Add a listener with message collector.
+            fMyTCPListener = this.AddListener("My listener", listenerIP, 5000, maxConnections, 8192, connectionsTimeOut, 100, fCharset, fMessageSplitter);
         }
         catch (Exception ex)
         {
@@ -21,11 +26,19 @@ public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
     @Override
     public void OnDataReceive(TCPClientConnection sender, DataFrame data)
     {
-        byte[] reply = new byte[data.getLength() + 1];
-        System.arraycopy(data.getBytes(), 0, reply, 0, data.getLength());
-        reply[data.getLength()] = ((char) 2);
+        try
+        {
+            // I received data from a client
+            String incomingDataStr = new String(data.getBytes(), fCharset);
+            //System.out.println("Data received: " + incomingDataStr);
 
-        this.ReplyToAll(reply, 0, reply.length);
+            // Send the incoming data back to the client
+            sender.SendData(incomingDataStr + fMessageSplitter);
+        }
+        catch (ClientIsDisconnectedException | OutgoingPacketFailedException ex)
+        {
+
+        }
     }
 
     @Override
@@ -43,5 +56,4 @@ public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
         // Client disconnected.
         System.out.println(client.getIPAddress() + " disconnected.");
     }
-}
 ```
