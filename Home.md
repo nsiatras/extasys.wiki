@@ -21,4 +21,4 @@ To use Extasys you have to [download the latest release](https://github.com/nsia
 
 ## How to build
 
-Extasys for Java is developed using the **NetBeans IDE**. In case you want to build it just clone the Github repository and open the project using the Netbeans IDE. The same applies for the .NET (C#) version which is build using the** Microsoft Visual Studio Express**.
+Extasys for Java is developed using the **NetBeans IDE**. In case you want to build it just clone the Github repository and open the project using the Netbeans IDE.
