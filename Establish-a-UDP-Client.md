@@ -1,4 +1,4 @@
-The following class is a ready to to run UDP Client. For better understanding take a look at [Extasys Examples](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples)
+The following class is a ready to run UDP Client. For better understanding take a look at [Extasys Examples](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples)
 
 ```
 public class UDPClient extends Extasys.Network.UDP.Client.ExtasysUDPClient
