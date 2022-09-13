@@ -1,6 +1,6 @@
 The following class is a ready to to run TCP Client. For better understanding take a look at [Extasys Examples](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples)
 
-```
+```java
 public class TCPClient extends Extasys.Network.TCP.Client.ExtasysTCPClient
 {
 
