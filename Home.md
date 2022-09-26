@@ -19,6 +19,10 @@ To use Extasys you have to [download the latest release](https://github.com/nsia
 * [Establish a UDP Server](https://github.com/nsiatras/extasys/wiki/Establish-a-UDP-Server)
 * [Establish a UDP Client](https://github.com/nsiatras/extasys/wiki/Establish-a-UDP-Client)
 
+#### Chat Server client examples:
+ * [TCP Chat Server Example](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples/Extasys.Examples.TCPChatServer) - Chat Server Example with UI
+* [TCP Chat Client Example](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples/Extasys.Examples.TCPChatClient) - Chat Client Example with UI
+
 ## How to build
 
 Extasys for Java is developed using the **NetBeans IDE**. In case you want to build it just clone the Github repository and open the project using the Netbeans IDE.
