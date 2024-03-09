@@ -2,12 +2,24 @@ The following class is a ready to to run TCP Server. For better understanding ta
 [Extasys Examples](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples)
 
 ```java
+import Extasys.DataFrame;
+import Extasys.Encryption.Base64Encryptor;
+import Extasys.Network.TCP.Server.Listener.Exceptions.ClientIsDisconnectedException;
+import Extasys.Network.TCP.Server.Listener.Exceptions.OutgoingPacketFailedException;
+import Extasys.Network.TCP.Server.Listener.TCPClientConnection;
+import Extasys.Network.TCP.Server.Listener.TCPListener;
+import java.net.InetAddress;
+
+/**
+ *
+ * @author Nikos Siatras
+ */
 public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
 {
 
     private TCPListener fMyTCPListener;
-    private final String fMessageSplitter = "#SPLITTER#";
-    private final Charset fCharset = Charset.forName("UTF-8"); // This is the default character set to be used for all TCPListeners
+    private final char fMessageSplitter = (char) 3;
+   
 
     public TCPServer(String name, String description, InetAddress listenerIP, int port, int maxConnections, int connectionsTimeOut, int corePoolSize, int maximumPoolSize)
     {
@@ -16,7 +28,10 @@ public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
         try
         {
             // Add a listener with message collector.
-            fMyTCPListener = this.AddListener("My listener", listenerIP, 5000, maxConnections, 8192, connectionsTimeOut, 100, fCharset, fMessageSplitter);
+            fMyTCPListener = this.AddListener("My listener", listenerIP, 5000, maxConnections, 8192, connectionsTimeOut, 100,  fMessageSplitter);
+            
+            // Uncomment the following line to set Encryption for this TCP listener
+            //fMyTCPListener.setConnectionEncryptor(new Base64Encryptor());
         }
         catch (Exception ex)
         {
@@ -29,8 +44,8 @@ public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
         try
         {
             // I received data from a client
-            String incomingDataStr = new String(data.getBytes(), fCharset);
-            //System.out.println("Data received: " + incomingDataStr);
+            final String incomingDataStr = new String(data.getBytes());
+            System.out.println("Data received: " + incomingDataStr);
 
             // Send the incoming data back to the client
             sender.SendData(incomingDataStr + fMessageSplitter);
@@ -56,4 +71,5 @@ public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
         // Client disconnected.
         System.out.println(client.getIPAddress() + " disconnected.");
     }
+}
 ```
