@@ -4,4 +4,5 @@ Extasys is an open source, high performance, **asynchronous TCP/UDP socket libra
 
 On the following Wiki pages you can find more information on how to use Extasys in your projects. If you need more help or you want to report something then create a "New Issue".
 
-Extasys for Java is developed using the **NetBeans IDE**. In case you want to build it just clone the Github repository and open the project using the Netbeans IDE.
+Extasys for Java is developed using the **NetBeans IDE**. <br>
+In case you want to build it just clone the Github repository and open the project using the Netbeans IDE.
