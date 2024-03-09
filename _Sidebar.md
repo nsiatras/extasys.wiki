@@ -9,3 +9,8 @@
 * [TCP Client](https://github.com/nsiatras/extasys/wiki/Establish-a-TCP-Server)
 * [UDP Server](https://github.com/nsiatras/extasys/wiki/Establish-a-UDP-Server)
 * [UDP Client](https://github.com/nsiatras/extasys/wiki/Establish-a-UDP-Client)
+
+### Advance Examples
+* [TCP Chat Server](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples/Extasys.Examples.TCPChatServer)
+* [TCP Chat Client](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples/Extasys.Examples.TCPChatClient)
+
