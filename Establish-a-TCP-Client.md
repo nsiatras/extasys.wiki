@@ -1,14 +1,23 @@
 The following class is a ready to to run TCP Client. For better understanding take a look at [Extasys Examples](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples)
 
 ```java
+import Extasys.DataFrame;
+import Extasys.Encryption.Base64Encryptor;
+import Extasys.Network.TCP.Client.Connectors.TCPConnector;
+import Extasys.Network.TCP.Client.Exceptions.ConnectorCannotSendPacketException;
+import Extasys.Network.TCP.Client.Exceptions.ConnectorDisconnectedException;
+import java.net.InetAddress;
+
+/**
+ *
+ * @author Nikos Siatras
+ */
 public class TCPClient extends Extasys.Network.TCP.Client.ExtasysTCPClient
 {
 
     private boolean fKeepSendingMessages = false;
-    private final String fMessageToExchange = "Test Message";
-    private final String fMessageSplitter = "#SPLITTER#";
-
-    private final Charset fCharset = Charset.forName("UTF-8"); // This is the default character set to be used for all TCPConnectors
+    private final String fMessageToExchange = "128CharMessage111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111";
+    private final char fMessageSplitter = (char) 3;
 
     public TCPClient(String name, String description, InetAddress remoteHostIP, int remoteHostPort, int corePoolSize, int maximumPoolSize)
     {
@@ -16,7 +25,10 @@ public class TCPClient extends Extasys.Network.TCP.Client.ExtasysTCPClient
 
         try
         {
-            super.AddConnector(name, remoteHostIP, remoteHostPort, 16384, fCharset, fMessageSplitter);
+            TCPConnector connector = super.AddConnector(name, remoteHostIP, remoteHostPort, 8192, fMessageSplitter);
+
+            // Uncomment the following line to set Encryption for this TCPConnector
+            connector.setConnectionEncryptor(new Base64Encryptor());
         }
         catch (Exception ex)
         {
@@ -28,13 +40,13 @@ public class TCPClient extends Extasys.Network.TCP.Client.ExtasysTCPClient
     {
         try
         {
-            final String dataReceivedFromServer = new String(data.getBytes(), fCharset);
+            //final String dataReceivedFromServer = new String(data.getBytes());
 
             // Every time I receive data from the server I send the
             // fMessageToExchange string back
             if (fKeepSendingMessages)
             {
-                SendData(fMessageToExchange + fMessageSplitter);
+                connector.SendData(fMessageToExchange + fMessageSplitter);
             }
         }
         catch (ConnectorCannotSendPacketException | ConnectorDisconnectedException ex)
@@ -61,7 +73,7 @@ public class TCPClient extends Extasys.Network.TCP.Client.ExtasysTCPClient
         fKeepSendingMessages = true;
         try
         {
-            SendData(fMessageToExchange + "#SPLITTER#");
+            SendData(fMessageToExchange + fMessageSplitter);
         }
         catch (ConnectorDisconnectedException | ConnectorCannotSendPacketException ex)
         {
