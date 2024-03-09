@@ -1,3 +1,9 @@
+# How to import Extasys in your Netbeans project
+
+The following guide explains how you can import Extasys to your Netbeans project.<br>
+To download the latest Extasys release please [click here](https://github.com/nsiatras/extasys/releases).
+
+
 ## Step 1
 After you create your project, locate the project inside the "Projects Window", right click on the name and then click **"Properties"**.
 
