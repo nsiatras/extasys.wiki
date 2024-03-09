@@ -1,8 +1,9 @@
 The following class is a ready to run UDP Client. For better understanding take a look at [Extasys Examples](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples)
 
 ```java
+
 import Extasys.Encryption.Base64Encryptor;
-import Extasys.Network.UDP.Client.Connectors.UDPConnector;
+import Extasys.Network.UDP.Server.Listener.UDPListener;
 import java.net.DatagramPacket;
 import java.net.InetAddress;
 
@@ -10,81 +11,31 @@ import java.net.InetAddress;
  *
  * @author Nikos Siatras
  */
-public class UDPClient extends Extasys.Network.UDP.Client.ExtasysUDPClient
+public class UDPServer extends Extasys.Network.UDP.Server.ExtasysUDPServer
 {
 
-    private AutoSendMessages fAutoSendMessagesThread;
-
-    public UDPClient(String name, String description, int readTimeOut, int corePoolSize, int maximumPoolSize, InetAddress remoteHostIP, int remoteHostPort)
+    public UDPServer(String name, String description, InetAddress listenerIP, int port, int connectionsTimeOut, int corePoolSize, int maximumPoolSize)
     {
         super(name, description, corePoolSize, maximumPoolSize);
+        UDPListener listener = this.AddListener("My UDP Listener", listenerIP, port, 10240, connectionsTimeOut);
 
-        // Add a UDP connector to this UDP client.
-        // You can add more than one connectors if you need to.
-        UDPConnector conn = super.AddConnector("My connector", 10240, 10000, remoteHostIP, remoteHostPort);
-        
-        // Uncomment the following line to set Encryption for this UDPConnector
-        //conn.setConnectionEncryptor(new Base64Encryptor());
+        // Uncomment the following line to set Encryption for this UDPListener
+        //listener.setConnectionEncryptor(new Base64Encryptor());
     }
 
     @Override
-    public void OnDataReceive(UDPConnector connector, DatagramPacket packet)
+    public void OnDataReceive(UDPListener listener, DatagramPacket packet)
     {
-        System.out.println("Data received: " + new String(packet.getData()));
-    }
+        System.out.println("Data received from " + packet.getAddress().toString() + ": " + new String(packet.getData()));
 
-    public void StartSendingMessages()
-    {
-        StopSendingMessages();
-        fAutoSendMessagesThread = new AutoSendMessages(this);
-        fAutoSendMessagesThread.start();
-    }
-
-    public void StopSendingMessages()
-    {
-        if (fAutoSendMessagesThread != null)
+        try
         {
-            fAutoSendMessagesThread.Dispose();
-            fAutoSendMessagesThread.interrupt();
+            // Send data back to the sender.
+            listener.SendData(new DatagramPacket(packet.getData(), 0, packet.getLength(), packet.getAddress(), packet.getPort()));
         }
-    }
-}
-
-class AutoSendMessages extends Thread
-{
-
-    private final UDPClient fMyClient;
-    private boolean fActive = true;
-
-    public AutoSendMessages(UDPClient client)
-    {
-        fMyClient = client;
-    }
-
-    @Override
-    public void run()
-    {
-        int messageCount = 0;
-        while (fActive)
+        catch (Exception ex)
         {
-            try
-            {
-                messageCount++;
-                String msgToSend = String.valueOf(messageCount);
-                fMyClient.SendData(msgToSend.getBytes());
-                Thread.sleep(300);
-            }
-            catch (Exception ex)
-            {
-                Dispose();
-                fMyClient.StopSendingMessages();
-            }
         }
-    }
-
-    public void Dispose()
-    {
-        fActive = false;
     }
 }
 ```
