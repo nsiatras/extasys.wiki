@@ -20,7 +20,6 @@ public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
     private TCPListener fMyTCPListener;
     private final char fMessageSplitter = (char) 3;
    
-
     public TCPServer(String name, String description, InetAddress listenerIP, int port, int maxConnections, int connectionsTimeOut, int corePoolSize, int maximumPoolSize)
     {
         super(name, description, corePoolSize, maximumPoolSize);
