@@ -6,8 +6,8 @@
 
 
 ### Quick Examples
-* [TCP Server](https://github.com/nsiatras/extasys/wiki/Establish-a-TCP-Client)
-* [TCP Client](https://github.com/nsiatras/extasys/wiki/Establish-a-TCP-Server)
+* [TCP Server](https://github.com/nsiatras/extasys/wiki/Establish-a-TCP-Server)
+* [TCP Client](https://github.com/nsiatras/extasys/wiki/Establish-a-TCP-Client)
 * [UDP Server](https://github.com/nsiatras/extasys/wiki/Establish-a-UDP-Server)
 * [UDP Client](https://github.com/nsiatras/extasys/wiki/Establish-a-UDP-Client)
 
