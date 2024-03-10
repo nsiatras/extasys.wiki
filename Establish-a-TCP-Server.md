@@ -27,7 +27,7 @@ public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
         try
         {
             // Add a listener with message collector.
-            fMyTCPListener = this.AddListener("My listener", listenerIP, 5000, maxConnections, 8192, connectionsTimeOut, 100,  fMessageSplitter);
+            fMyTCPListener = this.AddListener("My listener", listenerIP, port, maxConnections, 8192, connectionsTimeOut, 100,  fMessageSplitter);
             
             // Uncomment the following line to set Encryption for this TCP listener
             //fMyTCPListener.setConnectionEncryptor(new Base64Encryptor());
