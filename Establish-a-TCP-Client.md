@@ -46,7 +46,12 @@ public class TCPClient extends Extasys.Network.TCP.Client.ExtasysTCPClient
             // fMessageToExchange string back
             if (fKeepSendingMessages)
             {
-                connector.SendData(fMessageToExchange + fMessageSplitter);
+                // I am using a Base64Encryptor for this connection so I do not have to
+                // send the fMessageSplitter at the end of the message.
+                // Message splitter is added automatically from the Encryptor
+                connector.SendData(fMessageToExchange)
+                
+                //connector.SendData(fMessageToExchange + fMessageSplitter);
             }
         }
         catch (ConnectorCannotSendPacketException | ConnectorDisconnectedException ex)
