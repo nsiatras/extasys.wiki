@@ -3,7 +3,7 @@ The following class is a ready to to run TCP Server. For better understanding ta
 
 ```java
 import Extasys.DataFrame;
-import Extasys.Encryption.Base64Encryptor;
+import Extasys.DataConvertion.Base64Converter;
 import Extasys.Network.TCP.Server.Listener.Exceptions.ClientIsDisconnectedException;
 import Extasys.Network.TCP.Server.Listener.Exceptions.OutgoingPacketFailedException;
 import Extasys.Network.TCP.Server.Listener.TCPClientConnection;
@@ -28,9 +28,7 @@ public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
         {
             // Add a listener with message collector.
             fMyTCPListener = this.AddListener("My listener", listenerIP, port, maxConnections, 8192, connectionsTimeOut, 100,  fMessageSplitter);
-            
-            // Uncomment the following line to set Encryption for this TCP listener
-            fMyTCPListener.setConnectionEncryptor(new Base64Encryptor());
+            fMyTCPListener.setConnectionDataConverter(new Base64Converter()); // Base 64 Encoding
         }
         catch (Exception ex)
         {
