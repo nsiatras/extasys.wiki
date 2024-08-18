@@ -26,6 +26,7 @@ public class TCPClient extends Extasys.Network.TCP.Client.ExtasysTCPClient
         try
         {
             TCPConnector connector = super.AddConnector(name, remoteHostIP, remoteHostPort, 8192, fMessageSplitter);
+            connector.setAutoApplyMessageSplitterState(true); // Auto apply message splitter to outgoing messages
             connector.setConnectionDataConverter(new Base64Converter()); // Base 64 Encoding
         }
         catch (Exception ex)
@@ -44,11 +45,9 @@ public class TCPClient extends Extasys.Network.TCP.Client.ExtasysTCPClient
             // fMessageToExchange string back
             if (fKeepSendingMessages)
             {
-                // I am using a Base64Encryptor for this connection so I do not have to
-                // send the fMessageSplitter at the end of the message.
-                // Message splitter is added automatically from the Encryptor
                 connector.SendData(fMessageToExchange)
                 
+                // Uncomment the following line only if connector.setAutoApplyMessageSplitterState is set to false
                 //connector.SendData(fMessageToExchange + fMessageSplitter);
             }
         }
