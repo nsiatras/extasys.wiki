@@ -2,7 +2,7 @@ The following class is a ready to to run TCP Client. For better understanding ta
 
 ```java
 import Extasys.DataFrame;
-import Extasys.Encryption.Base64Encryptor;
+import Extasys.DataConvertion.Base64Converter;
 import Extasys.Network.TCP.Client.Connectors.TCPConnector;
 import Extasys.Network.TCP.Client.Exceptions.ConnectorCannotSendPacketException;
 import Extasys.Network.TCP.Client.Exceptions.ConnectorDisconnectedException;
@@ -26,9 +26,7 @@ public class TCPClient extends Extasys.Network.TCP.Client.ExtasysTCPClient
         try
         {
             TCPConnector connector = super.AddConnector(name, remoteHostIP, remoteHostPort, 8192, fMessageSplitter);
-
-            // Uncomment the following line to set Encryption for this TCPConnector
-            connector.setConnectionEncryptor(new Base64Encryptor());
+            connector.setConnectionDataConverter(new Base64Converter()); // Base 64 Encoding
         }
         catch (Exception ex)
         {
