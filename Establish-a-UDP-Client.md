@@ -1,7 +1,7 @@
 The following class is a ready to run UDP Client. For better understanding take a look at [Extasys Examples](https://github.com/nsiatras/extasys/tree/master/Extasys%20for%20Java%20Examples)
 
 ```java
-import Extasys.Encryption.Base64Encryptor;
+import Extasys.DataConvertion.Base64Converter;
 import Extasys.Network.UDP.Client.Connectors.UDPConnector;
 import java.net.DatagramPacket;
 import java.net.InetAddress;
@@ -22,9 +22,7 @@ public class UDPClient extends Extasys.Network.UDP.Client.ExtasysUDPClient
         // Add a UDP connector to this UDP client.
         // You can add more than one connectors if you need to.
         UDPConnector conn = super.AddConnector("My connector", 10240, 10000, remoteHostIP, remoteHostPort);
-        
-        // Uncomment the following line to set Encryption for this UDPConnector
-        //conn.setConnectionEncryptor(new Base64Encryptor());
+        conn.setConnectionEncryptor(new Base64Encryptor()); // Base64 Encoding
     }
 
     @Override
