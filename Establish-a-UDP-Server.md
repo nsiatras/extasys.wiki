@@ -3,7 +3,7 @@ The following class is a ready to to run UDP Server. For better understanding ta
 
 ```java
 
-import Extasys.Encryption.Base64Encryptor;
+import Extasys.DataConvertion.Base64Converter;
 import Extasys.Network.UDP.Server.Listener.UDPListener;
 import java.net.DatagramPacket;
 import java.net.InetAddress;
@@ -19,9 +19,7 @@ public class UDPServer extends Extasys.Network.UDP.Server.ExtasysUDPServer
     {
         super(name, description, corePoolSize, maximumPoolSize);
         UDPListener listener = this.AddListener("My UDP Listener", listenerIP, port, 10240, connectionsTimeOut);
-
-        // Uncomment the following line to set Encryption for this UDPListener
-        //listener.setConnectionEncryptor(new Base64Encryptor());
+        listener.setConnectionDataConverter(new Base64Converter()); // Base64 Encoding
     }
 
     @Override
