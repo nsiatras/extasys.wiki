@@ -46,9 +46,6 @@ public class TCPClient extends Extasys.Network.TCP.Client.ExtasysTCPClient
             if (fKeepSendingMessages)
             {
                 connector.SendData(fMessageToExchange)
-                
-                // Uncomment the following line only if connector.setAutoApplyMessageSplitterState is set to false
-                //connector.SendData(fMessageToExchange + fMessageSplitter);
             }
         }
         catch (ConnectorCannotSendPacketException | ConnectorDisconnectedException ex)
