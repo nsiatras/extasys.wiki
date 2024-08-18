@@ -44,12 +44,7 @@ public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
             final String incomingDataStr = new String(data.getBytes());
             System.out.println("Data received: " + incomingDataStr);
 
-            // I am using a Base64Encryptor for this connection so I do not have to
-            // send the fMessageSplitter at the end of the message.
-            // Message splitter is added automatically from the Encryptor
             sender.SendData(incomingDataStr);
-
-            //sender.SendData(incomingDataStr + fMessageSplitter);
         }
         catch (ClientIsDisconnectedException | OutgoingPacketFailedException ex)
         {
