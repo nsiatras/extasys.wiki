@@ -28,6 +28,7 @@ public class TCPServer extends Extasys.Network.TCP.Server.ExtasysTCPServer
         {
             // Add a listener with message collector.
             fMyTCPListener = this.AddListener("My listener", listenerIP, port, maxConnections, 8192, connectionsTimeOut, 100,  fMessageSplitter);
+            fMyTCPListener.setAutoApplyMessageSplitterState(true);  // Auto apply message splitter to outgoing messages
             fMyTCPListener.setConnectionDataConverter(new Base64Converter()); // Base 64 Encoding
         }
         catch (Exception ex)
