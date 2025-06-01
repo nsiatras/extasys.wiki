@@ -39,7 +39,7 @@ public class TCPClient extends Extasys.Network.TCP.Client.ExtasysTCPClient
     {
         try
         {
-            //final String dataReceivedFromServer = new String(data.getBytes());
+            //final String dataReceivedFromServer = new String(df.getBytes());
 
             // Every time I receive data from the server I send the
             // fMessageToExchange string back
